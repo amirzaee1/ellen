@@ -1,0 +1,14 @@
+Knee atlas | Educational visualization
+Adapted in Blender from MedMigrant's knee model (CC BY-SA 4.0)
+https://medmigrant.com/sources-and-licenses/
+https://medmigrant.com/wp-content/plugins/mcq-anatomy-pack/glb/knee.glb
+Z-Anatomy https://github.com/Z-Anatomy (CC BY-SA 4.0)
+BodyParts3D © The Database Center for Life Science (CC BY-SA 2.1 JP)
+Cartilage reference credited by MedMigrant to Lenhart et al. (2015), OpenSim JAM, Apache 2.0.
+Changes include layer selection, coordinate conversion, materials, lights, exploded arrangement, camera animation, and educational annotations. Adapted knee mesh, scene and rendered knee sequences (including the knee shot in the reel) are shared under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+No endorsement by the source authors is implied. Personal image and voice rights remain with their holders.
+Three.js and addon modules | MIT license in /static/three-license.txt
+
+Molecular model and animation | PDB 1CAG, J. Bella, M. Eaton, B. Brodsky, H.M. Berman. https://www.rcsb.org/structure/1CAG
+565 peptide heavy atoms, colored by chain. Scale demonstration only. The artificial grid is not a tissue reconstruction.
