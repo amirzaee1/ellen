@@ -52,10 +52,10 @@ async function model(i){
  return m
 }
 function activate(i){
- if(!root)return
  let idx=i<4?0:i
- root.clear()
  const m=models.get(idx)
+ if(!root||!m)return // still loading: select() calls again
+ root.clear()
  root.add(m)
  if(i<4)m.traverse(o=>{
  if(!o.isMesh)return
