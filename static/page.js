@@ -226,6 +226,9 @@ $$('[data-zoom]').forEach(b => b.onclick = () => { $('img', photo).src = b.datas
 $('#photo-close').onclick = goBack
 photo.oncancel = e => { e.preventDefault(); goBack() }
 photo.onclose = () => history.state?.photo && goBack()
+const pan = $('.pan', photo), pic = $('img', pan), size = big => { pic.classList.toggle('big', big); $('p', photo).textContent = big ? 'با انگشت جابه‌جاش کن' : 'بزن روی عکس، بزرگ می‌شه' }
+pic.addEventListener('click', e => { const r = pic.getBoundingClientRect(), x = (e.clientX - r.x) / r.width, y = (e.clientY - r.y) / r.height; size(!pic.classList.contains('big')); pan.scrollTo(x * pan.scrollWidth - pan.clientWidth / 2, y * pan.scrollHeight - pan.clientHeight / 2) })
+photo.addEventListener('close', () => size(false))
 
 /* ---------- 3D model, loaded only when asked for ---------- */
 const lab = $('#lab')
