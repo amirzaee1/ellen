@@ -4,17 +4,21 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)]
 const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d])
 const root = document.documentElement
 
+/* ---------- the glass arrow: there is more below ---------- */
+$('.next').onclick = () => $('#stories').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' })
+
 /* ---------- five taps, five drops ---------- */
 const glass = $('#glass'), tap = $('#tap'), count = $('#count')
-const wide = matchMedia('(min-width:900px)'), still = matchMedia('(prefers-reduced-motion:reduce)')
+const still = matchMedia('(prefers-reduced-motion:reduce)')
+const lean = still.matches || !!navigator.connection?.saveData // no films by themselves
 const next = ['بزن روی آب', 'یکی دیگه', 'سومی', 'چهارمی', 'آخریش', 'دوباره از اول']
 let drops = 0, pour, stops = []
 
 function fetchPour() {
   if (pour || still.matches) return
-  const w = wide.matches, src = w ? glass.dataset.wide : glass.dataset.film
+  const src = glass.dataset.pour
   if (!src) return
-  stops = (w ? glass.dataset.wideStops : glass.dataset.stops).split(' ').map(Number)
+  stops = glass.dataset.stops.split(' ').map(Number)
   pour = document.createElement('video')
   pour.muted = pour.playsInline = true
   pour.preload = 'auto'
@@ -44,14 +48,57 @@ tap.onclick = () => {
   $$('.five svg').forEach((s, i) => s.classList.toggle('on', i < drops))
   $('#tap-say').textContent = next[drops]
 }
-addEventListener('load', () => { if (!navigator.connection?.saveData) setTimeout(fetchPour, 1200) })
+if (!lean) new IntersectionObserver((list, me) => { if (list.some(e => e.isIntersecting)) { me.disconnect(); fetchPour() } }, { rootMargin: '80% 0px' }).observe(glass)
 
 /* ---------- one sound at a time ---------- */
 const bar = $('#bar'), voice = $('audio', bar)
-document.addEventListener('play', e => $$('video,audio').forEach(m => m !== e.target && !m.paused && m.pause()), true)
+document.addEventListener('play', e => { if (!e.target.muted) $$('video,audio').forEach(m => { if (m !== e.target && !m.muted) m.pause() }) }, true)
 const quiet = () => { voice.pause(); bar.hidden = true }
 $('#voice-close').onclick = quiet
 document.addEventListener('quiet', quiet)
+
+/* ---------- silent films in the pictures: each plays when it is reached; its end melts into its first picture and it plays again ---------- */
+const onScreen = new Set()
+const rest = r => { $('video', r)?.remove(); $('img', r).src = r.dataset.last }
+const roll = r => {
+  const v = $('video', r)
+  if (!v || v.ended) return
+  v.play().catch(e => e.name === 'NotAllowedError' && rest(r))
+  setTimeout(() => v.played.length || rest(r), 5000) // a slow line: the last picture tells the story by itself
+}
+const soon = new IntersectionObserver(list => list.forEach(({ target: r, isIntersecting }) => {
+  if (!isIntersecting) return
+  soon.unobserve(r)
+  if (lean) return rest(r)
+  const v = document.createElement('video')
+  v.muted = v.playsInline = true
+  v.preload = 'auto'
+  v.tabIndex = -1
+  v.setAttribute('aria-hidden', 'true')
+  v.onplaying = () => v.again || v.classList.add('on')
+  const fade = r.closest('.room,.pick') ? 900 : 350 // a scene melts slowly; two faces over each other look wrong, so a person passes quickly
+  v.style.setProperty('--fade', fade + 'ms')
+  const again = () => { // the first picture waits under the film
+    v.classList.remove('on')
+    setTimeout(() => { v.pause(); v.currentTime = v.again = 0; if (onScreen.has(r) && !player.open) roll(r) }, fade)
+  }
+  v.ontimeupdate = v.onended = () => { if (!v.again && (v.ended || fade < 900 && v.duration - v.currentTime < .4)) v.again = setTimeout(again, fade < 900 ? 0 : 1200) } // a scene stands a moment on its last picture, a person never freezes in the middle of a word
+  v.src = r.dataset.reel
+  r.append(v)
+  if (onScreen.has(r)) roll(r)
+}), { rootMargin: '70% 0px' })
+const here = new IntersectionObserver(list => list.forEach(({ target: r, isIntersecting }) => {
+  if (isIntersecting) { onScreen.add(r); return roll(r) }
+  onScreen.delete(r)
+  $('video', r)?.pause()
+}), { threshold: .5 })
+const reels = $$('[data-reel]')
+const load = () => { if (scrollY) { removeEventListener('scroll', load); reels.forEach(r => { $('img', r).loading = 'eager'; soon.observe(r) }) } } // the light pictures first, then the films: no scene stands empty on a slow line
+reels.forEach(r => here.observe(r))
+soon.observe(reels[0]) // the others wait for the first scroll: the first film has the line for itself
+addEventListener('scroll', load, { passive: true })
+load()
+document.addEventListener('visibilitychange', () => document.hidden || player.open || onScreen.forEach(roll)) // back from another app: the pictures move again
 
 /* ---------- film player ---------- */
 const films = {
@@ -89,6 +136,7 @@ function show(key, at = 0) {
   film.src = `static/fa/${key}.mp4`
   if (at) film.addEventListener('loadedmetadata', () => { film.currentTime = at }, { once: true })
   if (!player.open) player.showModal()
+  onScreen.forEach(r => $('video', r)?.pause())
   root.style.overflow = 'hidden'
   film.play().catch(() => {})
 }
@@ -100,6 +148,7 @@ function hide() {
   film.load()
   player.close()
   root.style.overflow = ''
+  onScreen.forEach(roll)
 }
 const filmInUrl = () => location.hash.startsWith('#film-') && location.hash.slice(6)
 let leaving = false // Back pressed twice quickly must not leave the page
@@ -164,25 +213,13 @@ function reveal(id) {
   const el = document.getElementById(id)
   if (!el) return
   for (let p = el; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true
-  if (id === 'atlas') atlas(true)
   if (id === 'contact' && from) $('#back').hidden = false
   el.scrollIntoView()
   if (el.tabIndex === -1 && el.hasAttribute('tabindex')) el.focus({ preventScroll: true })
 }
 addEventListener('hashchange', () => { if (!filmInUrl()) reveal(location.hash.slice(1)) })
 
-/* ---------- silent previews and the pack close-up ---------- */
-$$('[data-peek]').forEach(b => b.onclick = () => {
-  const box = b.closest('.shot') || b, old = $('video', box)
-  b.setAttribute('aria-pressed', !old)
-  if (b.className === 'peek') b.textContent = old ? 'پیش‌نمایش بی‌صدا' : 'توقف پیش‌نمایش'
-  if (old) return old.remove()
-  const v = document.createElement('video')
-  v.muted = v.loop = v.playsInline = true
-  v.src = `static/fa/${b.dataset.peek}-preview.mp4`
-  $('img', box).after(v)
-  v.play().catch(() => {})
-})
+/* ---------- the pack from close up ---------- */
 const photo = $('#photo')
 $$('[data-zoom]').forEach(b => b.onclick = () => { $('img', photo).src = b.dataset.zoom; history.pushState({ photo: 1 }, ''); photo.showModal() })
 $('#photo-close').onclick = goBack
@@ -190,15 +227,12 @@ photo.oncancel = e => { e.preventDefault(); goBack() }
 photo.onclose = () => history.state?.photo && goBack()
 
 /* ---------- 3D model, loaded only when asked for ---------- */
-const cube = $('#open-atlas'), stage = $('#atlas')
+const lab = $('#lab')
 let loaded
-function atlas(open) {
-  stage.hidden = !open
-  cube.setAttribute('aria-expanded', open)
-  if (open) loaded ||= import('./atlas/view.js').catch(() => { $('#gesture').textContent = 'مدل باز نشد. اتصالت رو بررسی کن و صفحه رو دوباره باز کن.' })
+lab.ontoggle = () => {
+  if (lab.open) loaded ||= import('./atlas/view.js').catch(() => { $('#gesture').textContent = 'مدل باز نشد. اتصالت رو بررسی کن و صفحه رو دوباره باز کن.' })
   else quiet()
 }
-cube.onclick = () => { atlas(stage.hidden); if (!stage.hidden) stage.scrollIntoView({ block: 'start' }) }
 
 /* ---------- purchase bar on the phone ---------- */
 const near = new Set(), dock = $('#dock')
@@ -206,8 +240,7 @@ const watch = new IntersectionObserver(list => {
   list.forEach(e => e.isIntersecting ? near.add(e.target) : near.delete(e.target))
   dock.hidden = near.size > 0
 })
-watch.observe($('#hero-cta'))
-watch.observe($('#lead'))
+$$('.room .cta,#lead').forEach(e => watch.observe(e))
 
 /* ---------- price and call form ---------- */
 const form = $('#lead')

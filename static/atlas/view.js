@@ -201,7 +201,7 @@ function scale(level){
  info.textContent=txt+' مختصات شبکه (‌'+xyz.map(i=>loc(i+1)).join('، ')+')'
  scaleBtns.forEach((a,i)=>a.setAttribute('aria-pressed',String(level===i)))
  render(0)
- if(innerWidth<851)q('#space').scrollIntoView({block:'center',behavior:'smooth'})
+ q('#space').scrollIntoView({block:'center',behavior:'smooth'})
 }
 q('#findAtom').onclick=()=>scale(0)
 selector.onkeydown=e=>{if(e.key==='Enter')scale(0)}
