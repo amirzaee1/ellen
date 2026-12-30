@@ -112,7 +112,15 @@ const watch = new IntersectionObserver(list => {
   list.forEach(e => e.isIntersecting ? near.add(e.target) : near.delete(e.target))
   dock.hidden = near.size > 0
 })
-$$('.room .cta,#lead').forEach(e => watch.observe(e))
+$$('#table,#stories,.room .cta,#lead').forEach(e => watch.observe(e))
+
+/* ---------- the other stories ---------- */
+$('#more-tales').onclick = e => {
+  const more = $$('.tale[hidden]')
+  more.forEach(t => { t.hidden = false })
+  e.currentTarget.remove()
+  $('.shot', more[0]).focus({ preventScroll: true })
+}
 
 /* ---------- price and call form ---------- */
 const form = $('#lead')
@@ -120,8 +128,7 @@ const field = form.elements, send = $('[type=submit]', form), out = $('output', 
 const mobile = v => v.replace(/[۰-۹٠-٩]/g, d => String(d.charCodeAt(0) & 15)).replace(/[\s()-]/g, '').replace(/^(?:\+98|0098)/, '0')
 const rules = [
   [field.name, el => el.value.trim().length >= 2, 'اسمت رو بنویس. دست‌کم دو حرف.'],
-  [field.phone, el => /^09\d{9}$/.test(mobile(el.value)), 'شمارهٔ موبایل ۱۱ رقمه و با ۰۹ شروع می‌شه.'],
-  [field.consent, el => el.checked, 'برای اینکه بتونیم زنگ بزنیم، این خونه رو تیک بزن.']
+  [field.phone, el => /^09\d{9}$/.test(mobile(el.value)), 'شمارهٔ موبایل ۱۱ رقمه و با ۰۹ شروع می‌شه.']
 ]
 function check([el, ok, text]) {
   const good = ok(el)

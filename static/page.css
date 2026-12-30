@@ -322,9 +322,31 @@ dialog::backdrop{background:#0b161ce6}
 .pick.tile .reel::after{display:none}
 .pick.tile .cap{padding-inline-start:14px}
 
-.tale.open{display:block}
-.tale.open .was{margin-top:10px;grid-template-columns:1fr 1fr}
+/* four stories, two and two; the button brings the others */
+.people .rows{grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:16px 12px;padding-inline:18px}
+.people{padding-bottom:24px}
+.people .tale{display:block}
+.people .tale .shot{width:100%;height:auto;aspect-ratio:4/5;border-radius:18px}
+.people .tale .reel{--at:50% 22%}
+.was{gap:3px;margin-top:8px}
+.was div{display:block}
+.was dt{font-size:15px}
+.was dd{font-size:clamp(16px,calc(var(--w)*.044),19px);line-height:1.55}
+.was div:first-child dd{font-weight:400}
+.people .tale:nth-child(7):not(.open){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
+.tale.open .was{grid-template-columns:1fr 1fr;gap:14px}
+.more-tales{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:10px;width:calc(100% - 36px);min-height:54px;margin:20px 18px 0;border:1.5px solid #3a5561;border-radius:28px;background:none;color:#f2f6f7;font:inherit;font-weight:900;font-size:18px;cursor:pointer}
+.more-tales span{font-weight:400;font-size:16px;color:#b5c4cb}
+.tale.open{display:block;grid-column:1/-1}
 .tale .f-bar{padding:0}
+/* two more voices under the expert */
+.also{background:var(--paper);padding:6px 0 30px}
+.also .rows{grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:22px 12px;padding-inline:18px}
+.also .tale{display:block}
+.also .tale .shot{width:100%;height:auto;aspect-ratio:4/5;border-radius:18px}
+.also blockquote{margin:12px 0 4px;font-weight:900;font-size:clamp(18px,calc(var(--w)*.05),22px);line-height:1.6;text-wrap:balance}
+.also p{font-size:16px;line-height:1.8;color:var(--soft)}
+.also p b{display:block;color:var(--ink)}
 
 /* the powder and the drops together: one picture, two questions; the film plays in the picture itself */
 .both{position:relative;background:var(--night);color:#f2f6f7}
@@ -381,3 +403,7 @@ dialog::backdrop{background:#0b161ce6}
 .ba.se b:nth-of-type(3){right:calc(66.7% + 11px)}
 .ba.se b{padding-inline:9px}
 .ba-say{display:block;padding:7px 6px 10px;text-align:center;font-weight:700;font-size:16px;line-height:1.65;text-wrap:balance}
+/* the card says it opens */
+.pick .go{display:flex;align-items:center;justify-content:center;width:fit-content;min-height:44px;margin-top:8px;padding:2px 14px;border-radius:24px;background:#101f27;color:#f2f6f7;font-weight:700;font-size:15px;white-space:nowrap}
+.pick:active .go{transform:scale(.97)}
+@media (prefers-reduced-motion:no-preference){.pick .go{animation:go 2s ease-in-out infinite}@keyframes go{50%{box-shadow:0 0 0 6px #46757540}}}
