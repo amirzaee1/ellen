@@ -1,8 +1,5 @@
 'use strict'
-const $ = (s, r = document) => r.querySelector(s)
-const $$ = (s, r = document) => [...r.querySelectorAll(s)]
 const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d])
-const root = document.documentElement
 
 /* ---------- the glass arrow: there is more below ---------- */
 $('.next').onclick = () => $('#stories').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' })
@@ -10,7 +7,6 @@ $('.next').onclick = () => $('#stories').scrollIntoView({ behavior: still.matche
 /* ---------- five taps, five drops ---------- */
 const glass = $('#glass'), tap = $('#tap'), count = $('#count')
 const still = matchMedia('(prefers-reduced-motion:reduce)')
-const lean = still.matches || !!navigator.connection?.saveData // no films by themselves
 const next = ['بزن روی آب', 'یکی دیگه', 'سومی', 'چهارمی', 'آخریش', 'دوباره از اول']
 let drops = 0, pour, stops = []
 
@@ -52,158 +48,21 @@ if (!lean) new IntersectionObserver((list, me) => { if (list.some(e => e.isInter
 
 /* ---------- one sound at a time ---------- */
 const bar = $('#bar'), voice = $('audio', bar)
-document.addEventListener('play', e => { if (!e.target.muted) $$('video,audio').forEach(m => { if (m !== e.target && !m.muted) m.pause() }) }, true)
+document.addEventListener('play', e => e.target.matches('.film') && quiet(), true)
 const quiet = () => { voice.pause(); bar.hidden = true }
 $('#voice-close').onclick = quiet
 document.addEventListener('quiet', quiet)
 
-/* ---------- silent films in the pictures: each plays when it is reached; its end melts into its first picture and it plays again ---------- */
-const onScreen = new Set()
-const rest = r => { $('video', r)?.remove(); $('img', r).src = r.dataset.last }
-const roll = r => {
-  const v = $('video', r)
-  if (!v || v.ended) return
-  v.play().catch(e => e.name === 'NotAllowedError' && rest(r))
-  setTimeout(() => { if (!v.played.length && onScreen.has(r)) $('img', r).src = r.dataset.last }, 5000) // a slow line: the last picture tells the story until the film comes
-}
-const soon = new IntersectionObserver(list => list.forEach(({ target: r, isIntersecting }) => {
-  if (!isIntersecting) return
-  soon.unobserve(r)
-  if (lean) return rest(r)
-  const v = document.createElement('video')
-  v.muted = v.playsInline = true
-  v.preload = 'auto'
-  v.tabIndex = -1
-  v.setAttribute('aria-hidden', 'true')
-  const under = $('img', r), first = under.src
-  v.onplaying = () => { if (v.again) return; v.classList.add('on'); setTimeout(() => { if (under.src !== first) under.src = first }, 700) }
-  const fade = r.closest('.room,.pick') ? 900 : 350 // a scene melts slowly; two faces over each other look wrong, so a person passes quickly
-  v.style.setProperty('--fade', fade + 'ms')
-  const again = () => { // the first picture waits under the film
-    v.classList.remove('on')
-    setTimeout(() => { v.pause(); v.currentTime = v.again = 0; if (onScreen.has(r) && !player.open) roll(r) }, fade)
-  }
-  v.ontimeupdate = v.onended = () => { if (!v.again && (v.ended || fade < 900 && v.duration - v.currentTime < .4)) v.again = setTimeout(again, fade < 900 ? 0 : 1200) } // a scene stands a moment on its last picture, a person never freezes in the middle of a word
-  v.src = r.dataset.reel
-  r.append(v)
-  if (onScreen.has(r)) roll(r)
-}), { rootMargin: '70% 0px' })
-const here = new IntersectionObserver(list => list.forEach(({ target: r, isIntersecting }) => {
-  if (isIntersecting) { onScreen.add(r); return roll(r) }
-  onScreen.delete(r)
-  $('video', r)?.pause()
-}), { threshold: .5 })
-const reels = $$('[data-reel]')
-const load = () => { if (scrollY) { removeEventListener('scroll', load); reels.forEach(r => { $('img', r).loading = 'eager'; soon.observe(r) }) } } // the light pictures first, then the films: no scene stands empty on a slow line
-reels.forEach(r => here.observe(r))
-soon.observe(reels[0]) // the others wait for the first scroll: the first film has the line for itself
-addEventListener('scroll', load, { passive: true })
-load()
-document.addEventListener('visibilitychange', () => document.hidden || player.open || onScreen.forEach(roll)) // back from another app: the pictures move again
-
-/* ---------- film player ---------- */
-const films = {
-  knee: 'غضروف زانو', hair: 'تار مو', skin: 'کلاژن پوست', silica: 'سیلیس', bran: 'سبوس', what: 'توی قطره',
-  kneel: 'کنار سفره · تجربهٔ شخصی', steps: 'پله‌ها · تجربهٔ شخصی', after: 'بعد از عمل · پودر و قطره با هم',
-  doctor: 'تجربهٔ کاری یک فیزیوتراپیست', demo: 'روش مصرف', intro: 'سارا، راهنمای مجازی'
-}
-const mute = new Set(['demo']) // no separate subtitle file
-const player = $('#player'), film = $('#film'), line = $('#p-text'), end = $('#p-end'), cc = $('#p-cc'), sheet = $('#sheet')
-let from = 0, captions = true, now
-
-function show(key, at = 0) {
-  if (!Object.hasOwn(films, key)) return
-  quiet()
-  from = scrollY
-  now = key
-  $('#film-name').textContent = films[key]
-  const own = $(`[data-src="${key}"]`) // these open on their own title and end by pointing to the sources
-  $('#film-name').classList.toggle('vh', !!own)
-  $('#p-src').hidden = !own
-  film.setAttribute('aria-label', films[key])
-  film.poster = ''
-  film.replaceChildren()
-  if (!mute.has(key)) {
-    const t = document.createElement('track')
-    Object.assign(t, { kind: 'subtitles', srclang: 'fa', label: 'فارسی', src: `static/fa/${key}.vtt` })
-    film.append(t)
-    t.track.mode = 'hidden'
-    t.track.oncuechange = () => { const c = t.track.activeCues; if (captions && c?.length) line.textContent = [...c].map(x => x.text).join(' ') }
-  }
-  cc.hidden = mute.has(key)
-  line.textContent = ''
-  line.hidden = false
-  end.hidden = sheet.hidden = true
-  film.src = `static/fa/${key}.mp4`
-  if (at) film.addEventListener('loadedmetadata', () => { film.currentTime = at }, { once: true })
-  if (!player.open) player.showModal()
-  onScreen.forEach(r => $('video', r)?.pause())
-  root.style.overflow = 'hidden'
-  film.play().catch(() => {})
-}
-function hide() {
-  if (!film.getAttribute('src')) return
-  film.pause()
-  film.replaceChildren()
-  film.removeAttribute('src')
-  film.load()
-  player.close()
-  root.style.overflow = ''
-  onScreen.forEach(roll)
-}
-const filmInUrl = () => location.hash.startsWith('#film-') && location.hash.slice(6)
-let leaving = false // Back pressed twice quickly must not leave the page
-function goBack() { if (!leaving) { leaving = true; history.back() } }
-function closeFilm() {
-  if (history.state?.film) goBack()
-  else { history.replaceState(null, '', location.pathname + location.search); hide() }
-}
-$('#p-close').onclick = $('#p-return').onclick = closeFilm
-player.oncancel = e => { e.preventDefault(); sheet.hidden ? closeFilm() : shut() }
-player.onclose = () => film.getAttribute('src') && closeFilm() // the browser closes it by itself on a repeated Back or Escape
-film.onended = () => { line.hidden = true; end.hidden = false }
-film.onplay = () => { end.hidden = true; line.hidden = false }
-$('#p-again').onclick = () => { film.currentTime = 0; film.play().catch(() => {}) }
-cc.onclick = () => {
-  captions = !captions
-  cc.setAttribute('aria-pressed', captions)
-  if (!captions) line.textContent = ''
-}
-$('#p-cta').onclick = e => { // the film's place in history becomes the form, so Back still lands where the film was opened
-  e.preventDefault()
-  history.replaceState(null, '', '#contact')
-  hide()
-  reveal('contact')
-}
-let resume = false
-function shut() { sheet.hidden = true; if (resume) film.play().catch(() => {}) }
-$('#sheet-close').onclick = shut
-$$('[data-sheet]').forEach(b => b.onclick = () => {
-  resume = !film.paused
-  film.pause()
-  const copy = (b.dataset.sheet === 'src' ? $(`[data-src="${now}"]`) : document.getElementById(b.dataset.sheet)).cloneNode(true)
-  ;[copy, ...$$('[id]', copy)].forEach(x => x.removeAttribute('id'))
-  $$('[data-sound]', copy).forEach(x => x.remove())
-  $('#sheet-in').replaceChildren(copy)
-  if (b.dataset.sheet === 'mix') copy.insertAdjacentHTML('beforebegin', '<h3>ترکیبات قطره</h3>')
-  sheet.hidden = false
-  sheet.scrollTop = 0
-  $('#sheet-close').focus({ preventScroll: true })
-})
-addEventListener('popstate', () => { leaving = false; const k = filmInUrl(); k ? show(k) : hide(); if (!history.state?.photo) photo.close() })
-
 /* ---------- clicks shared by the whole page ---------- */
+let from = 0
 document.addEventListener('click', e => {
-  const f = e.target.closest('[data-film]'), s = e.target.closest('[data-sound]'), a = e.target.closest('a[href^="#"]')
-  if (f) {
-    history.pushState({ film: f.dataset.film }, '', '#film-' + f.dataset.film)
-    show(f.dataset.film, Number(f.dataset.at || 0))
-  } else if (s) {
+  const s = e.target.closest('[data-sound]'), a = e.target.closest('a[href^="#"]')
+  if (s) {
     $('#voice-name').textContent = s.textContent.trim()
     voice.src = `static/fa/${s.dataset.sound.split('/').pop()}.mp3`
     bar.hidden = false
     voice.play().catch(() => voice.focus())
-  } else if (a && a.id !== 'p-cta') {
+  } else if (a) {
     if (a.hash === '#contact' || a.hash === '#safe') { from = scrollY; $('#back').hidden = false }
     if (a.hash === location.hash) { e.preventDefault(); reveal(a.hash.slice(1)) }
   }
@@ -218,11 +77,20 @@ function reveal(id) {
   el.scrollIntoView()
   if (el.tabIndex === -1 && el.hasAttribute('tabindex')) el.focus({ preventScroll: true })
 }
-addEventListener('hashchange', () => { if (!filmInUrl()) reveal(location.hash.slice(1)) })
+addEventListener('hashchange', () => { if (!filmHere()) reveal(location.hash.slice(1)) })
 
-/* ---------- the pack from close up ---------- */
+/* ---------- before and after: one kind at a time ---------- */
+$$('[data-show]').forEach(b => b.onclick = () => {
+  $$('[data-show]').forEach(x => x.setAttribute('aria-pressed', x === b))
+  $$('[data-set]').forEach(x => { x.hidden = x.dataset.set !== b.dataset.show })
+})
+
+/* ---------- photos from close up ---------- */
 const photo = $('#photo')
-$$('[data-zoom]').forEach(b => b.onclick = () => { $('img', photo).src = b.dataset.zoom; history.pushState({ photo: 1 }, ''); photo.showModal() })
+let leaving = false // Back pressed twice quickly must not leave the page
+function goBack() { if (!leaving) { leaving = true; history.back() } }
+addEventListener('popstate', () => { leaving = false; if (!history.state?.photo && photo.open) photo.close() })
+$$('[data-zoom]').forEach(b => b.onclick = () => { $('img', photo).src = b.dataset.zoom; $('img', photo).alt = $('img', b).alt || 'جعبه و بطری قطرهٔ الن بیوتی از نزدیک'; history.pushState({ photo: 1 }, ''); photo.showModal() })
 $('#photo-close').onclick = goBack
 photo.oncancel = e => { e.preventDefault(); goBack() }
 photo.onclose = () => history.state?.photo && goBack()
@@ -299,5 +167,80 @@ function thanks() {
 }
 
 /* ---------- opened with a direct link ---------- */
-if (filmInUrl()) show(filmInUrl())
-else if (location.hash) reveal(location.hash.slice(1))
+if (location.hash && !filmHere()) reveal(location.hash.slice(1))
+
+/* ---------- the net under the skin: a simple drawing of threads and knots. Powder brings more threads, drops tie the knots, a finger can press it ---------- */
+{
+  const el = $('#net'), pen = el.getContext('2d'), say = $('#tor-say'), powder = $('#do-pudr'), drop = $('#do-ghatre'), again = $('#tor-again')
+  const COLS = 8, ROWS = 9, knots = [], links = [], dust = [], tears = [], rings = []
+  let W, H, have = { p: 0, d: 0 }, now = { p: 0, d: 0 }, finger = null, last = 0, going = 0
+  const seed = n => { const x = Math.sin(n * 127.1) * 43758.5; return x - Math.floor(x) } // the same net every time
+  function lay() { // knots in a fishing-net order: every second row stands half a step aside
+    const k = Math.min(2, devicePixelRatio || 1), box = el.getBoundingClientRect()
+    if (!box.width) return
+    W = box.width; H = box.height; el.width = W * k; el.height = H * k; pen.setTransform(k, 0, 0, k, 0, 0)
+    knots.length = links.length = 0
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c <= COLS; c++) {
+      const i = knots.length, x = (c + (r % 2 ? .5 : 0) - .25) / COLS * W, y = (r + .1) / (ROWS - .8) * H
+      knots.push({ x, y, X: x, Y: y, u: 0, v: 0, n: seed(i + 3), edge: !r })
+      if (r) for (const j of r % 2 ? [i - COLS - 1, i - COLS] : [i - COLS - 2, i - COLS - 1]) if (j >= (r - 1) * (COLS + 1) && j < r * (COLS + 1)) links.push({ a: j, b: i, n: seed(links.length + 40) })
+    }
+  }
+  const mix = (a, b, t) => a + (b - a) * t, part = (t, n) => Math.max(0, Math.min(1, t * 1.6 - n * .6)) // from the top row down
+  function paint(t) {
+    const s = Math.min(.033, (t - last) / 1000 || 0); last = t
+    now.p += Math.sign(have.p - now.p) * Math.min(Math.abs(have.p - now.p), s / 2.2)
+    now.d += Math.sign(have.d - now.d) * Math.min(Math.abs(have.d - now.d), s / 2.4)
+    pen.clearRect(0, 0, W, H)
+    for (const q of knots) {
+      const tight = part(now.d, q.y / H), loose = 1 - tight, wave = loose * (4 + 5 * q.n)
+      const X = q.x + Math.sin(t / 1700 + q.n * 9) * wave, Y = q.y + loose * 24 * Math.sin(Math.PI * q.x / W) * (.25 + q.y / H) + Math.cos(t / 2100 + q.n * 7) * wave
+      let fx = 0, fy = 0
+      if (finger) { const dx = q.X - finger.x, dy = q.Y - finger.y, far = Math.hypot(dx, dy) || 1, f = Math.max(0, 1 - far / 118); fx = dx / far * f * f * mix(2600, 3400, tight); fy = dy / far * f * f * mix(2600, 3400, tight) + f * 500 }
+      const spring = mix(16, 130, tight), brake = mix(2.6, 9, tight) // loose comes back slowly, tight at once
+      q.u += ((X - q.X) * spring + fx - q.u * brake) * s; q.v += ((Y - q.Y) * spring + fy - q.v * brake) * s
+      if (q.edge) { q.X = X; q.Y = Y } else { q.X += q.u * s; q.Y += q.v * s }
+    }
+    pen.lineCap = 'round'
+    for (const l of links) {
+      const a = knots[l.a], b = knots[l.b], m = (a.y + b.y) / 2 / H, more = part(now.p, m), tight = part(now.d, m), sag = (1 - tight) * (10 + 16 * l.n), mx = (a.X + b.X) / 2, my = (a.Y + b.Y) / 2
+      const thread = (side, wide, colour) => { pen.beginPath(); pen.moveTo(a.X, a.Y); pen.quadraticCurveTo(mx + side, my + sag + Math.abs(side) * .3, b.X, b.Y); pen.lineWidth = wide; pen.strokeStyle = colour; pen.stroke() }
+      thread(0, mix(1.1, 1.7, tight), `rgba(242,246,247,${mix(.34, .62, tight)})`)
+      if (more > 0) { const o = Math.min(1, more * 1.4 - l.n * .4); if (o > 0) { thread(mix(9, 2.2, tight), 1.6, `rgba(180,227,206,${o * .85})`); thread(mix(-8, -2.2, tight), 1.3, `rgba(180,227,206,${o * .6})`) } }
+    }
+    for (const q of knots) {
+      const tight = part(now.d, q.y / H), more = part(now.p, q.y / H), r = 1.7 + tight * 1.9 + more * .5
+      if (tight > .02) { const g = pen.createRadialGradient(q.X, q.Y, 0, q.X, q.Y, 17); g.addColorStop(0, `rgba(180,227,206,${.42 * tight})`); g.addColorStop(1, 'rgba(180,227,206,0)'); pen.fillStyle = g; pen.fillRect(q.X - 17, q.Y - 17, 34, 34) }
+      pen.fillStyle = tight > .3 ? '#eafff5' : 'rgba(242,246,247,.72)'; pen.beginPath(); pen.arc(q.X, q.Y, r, 0, 7); pen.fill()
+    }
+    for (const d of dust) { d.wait -= s; if (d.wait > 0) continue; d.y += d.v * s; d.x += Math.sin(t / 300 + d.n * 9) * 14 * s; const o = Math.min(1, (d.end - d.y) / 50); if (o <= 0) { d.gone = 1; continue } pen.fillStyle = `rgba(255,255,255,${o * .9})`; pen.beginPath(); pen.arc(d.x, d.y, d.r, 0, 7); pen.fill() }
+    for (const d of tears) {
+      d.wait -= s; if (d.wait > 0) continue
+      d.v += 900 * s; d.y += d.v * s
+      if (d.y > d.end) { d.gone = 1; rings.push({ x: d.x, y: d.end, r: 4 }); for (const q of knots) { const dx = q.X - d.x, dy = q.Y - d.end, far = Math.hypot(dx, dy) || 1, f = Math.max(0, 1 - far / 130); q.u += dx / far * f * 130; q.v += dy / far * f * 130 + f * 60 } continue }
+      pen.fillStyle = '#dff6ec'; pen.beginPath(); pen.moveTo(d.x, d.y - 15); pen.bezierCurveTo(d.x + 2.5, d.y - 7, d.x + 7, d.y - 3, d.x + 7, d.y + 2); pen.arc(d.x, d.y + 2, 7, 0, Math.PI); pen.bezierCurveTo(d.x - 7, d.y - 3, d.x - 2.5, d.y - 7, d.x, d.y - 15); pen.fill()
+    }
+    for (const g of rings) { g.r += 150 * s; const o = 1 - g.r / 120; if (o <= 0) { g.gone = 1; continue } pen.strokeStyle = `rgba(180,227,206,${o * .8})`; pen.lineWidth = 2 * o; pen.beginPath(); pen.arc(g.x, g.y, g.r, 0, 7); pen.stroke() }
+    for (const l of [dust, tears, rings]) for (let i = l.length; i--;) if (l[i].gone) l.splice(i, 1)
+    if (going) going = requestAnimationFrame(paint)
+  }
+  const run = () => { if (!going) { last = performance.now(); going = requestAnimationFrame(paint) } }, stop = () => { cancelAnimationFrame(going); going = 0 }
+  const settled = () => { now = { ...have }; dust.length = tears.length = 0; for (let i = 0; i < 90; i++) { last = 0; paint(16) } } // no movement wished: only the result
+  const TELL = { '00': 'سن که بالا می‌ره، شل می‌شه. اول پودر رو بزن.', '10': 'پودر، کلاژنه؛ همون پروتئینی که این تور ازش بافته شده. حالا قطره.', '01': 'قطره، سیلیکون فعاله، با روی و بور. حالا پودر.', '11': 'این دو تا، کنار هم. حالا به تور دست بزن.' }
+  function tell() {
+    say.textContent = TELL['' + have.p + have.d]
+    powder.setAttribute('aria-pressed', !!have.p); drop.setAttribute('aria-pressed', !!have.d)
+    powder.classList.toggle('call', !have.p); drop.classList.toggle('call', !!have.p && !have.d)
+    again.hidden = !(have.p && have.d)
+    if (calm.matches) settled()
+  }
+  powder.onclick = () => { have.p = 1; if (!calm.matches) for (let i = 0; i < 110; i++) dust.push({ x: Math.random() * W, y: -8, v: 120 + Math.random() * 120, r: .8 + Math.random() * 1.7, n: Math.random(), wait: Math.random() * 1.5, end: H * (.15 + Math.random() * .85) }); tell() }
+  drop.onclick = () => { have.d = 1; if (!calm.matches) for (let i = 0; i < 5; i++) tears.push({ x: W * [.5, .24, .76, .38, .64][i], y: -10, v: 60, wait: i * .34, end: H * [.2, .38, .46, .66, .82][i] }); tell() }
+  again.onclick = () => { have = { p: 0, d: 0 }; tell(); powder.focus({ preventScroll: true }) }
+  const touch = e => { const b = el.getBoundingClientRect(); finger = { x: e.clientX - b.x, y: e.clientY - b.y } }, off = () => { finger = null }
+  el.addEventListener('pointerdown', touch); el.addEventListener('pointermove', e => { if (finger || e.pointerType === 'mouse') touch(e) })
+  for (const n of ['pointerup', 'pointercancel', 'pointerleave']) el.addEventListener(n, off)
+  new ResizeObserver(() => { lay(); if (calm.matches) settled() }).observe(el)
+  if (!calm.matches) new IntersectionObserver(([e]) => e.isIntersecting ? run() : stop(), { rootMargin: '10% 0px' }).observe(el)
+  tell()
+}

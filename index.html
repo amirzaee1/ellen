@@ -15,6 +15,7 @@
 <link rel="preload" href="static/scene/table-0.webp" as="image" type="image/webp">
 <link rel="preload" href="static/fonts/Black.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="static/page.css">
+<link rel="stylesheet" href="static/film.css">
 </head>
 <body>
 <svg hidden xmlns="http://www.w3.org/2000/svg">
@@ -47,11 +48,11 @@
   <h2 class="tiny wrap" id="stories-h">تجربه‌های شخصی، با صدای خودشون</h2>
   <div class="rows">
     <article class="tale">
-      <button type="button" class="shot" data-film="kneel"><span class="reel" data-reel="static/scene/kneel.mp4" data-last="static/scene/kneel-1.webp"><img src="static/scene/kneel-0.webp" width="540" height="960" loading="lazy" alt="خانمی با روسری روشن، دو زانو روی زمین نشسته و حرف می‌زند."></span><span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg><time>۰:۳۲</time></span></button>
+      <button type="button" class="shot" data-film="kneel" data-ratio="9/16"><span class="reel" data-reel="static/scene/kneel.mp4" data-last="static/scene/kneel-1.webp"><img src="static/scene/kneel-0.webp" width="540" height="960" loading="lazy" alt="خانمی با روسری روشن، دو زانو روی زمین نشسته و حرف می‌زند."></span><span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg><time>۰:۳۲</time></span></button>
       <dl class="was" data-film="kneel"><div><dt>قبل</dt><dd>«دو زانو دلم آرزو بود بشینم.»</dd></div><div><dt>الان</dt><dd>«من اینجا قشنگ دو زانو می‌شینم.»</dd></div></dl>
     </article>
     <article class="tale">
-      <button type="button" class="shot" data-film="steps"><span class="reel" data-reel="static/scene/steps.mp4" data-last="static/scene/steps-1.webp"><img src="static/scene/steps-0.webp" width="524" height="654" loading="lazy" alt="خانمی مسن با روسری طرح‌دار روی مبل نشسته و حرف می‌زند."></span><span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg><time>۰:۰۷</time></span></button>
+      <button type="button" class="shot" data-film="steps" data-ratio="540/327"><span class="reel" data-reel="static/scene/steps.mp4" data-last="static/scene/steps-1.webp"><img src="static/scene/steps-0.webp" width="524" height="654" loading="lazy" alt="خانمی مسن با روسری طرح‌دار روی مبل نشسته و حرف می‌زند."></span><span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg><time>۰:۰۷</time></span></button>
       <dl class="was" data-film="steps"><div><dt>قبل</dt><dd>«راه نمی‌تونستم برم.»</dd></div><div><dt>الان</dt><dd>«پله‌ها رو می‌رم بالا.»</dd></div></dl>
     </article>
   </div>
@@ -71,14 +72,48 @@
 <section class="inside snap" id="films" aria-labelledby="films-h">
   <h2 class="wrap" id="films-h">زیر پوستت چه خبره؟</h2>
   <div class="rows">
-    <button type="button" class="pick" data-film="knee" style="--wall:#cfe2d6"><span class="reel" data-reel="static/scene/knee.mp4" data-last="static/scene/knee-1.webp"><img src="static/scene/knee-0.webp" width="480" height="854" loading="lazy" alt=""></span><span class="cap"><b>زانو</b>غضروفش نازکه، ولی توی پله بیشتر از سه برابر وزنت رو می‌گیره.<span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg>فیلم کامل<time>۱:۲۵</time></span></span></button>
-    <button type="button" class="pick" data-film="skin" style="--wall:#c7dcca"><span class="reel" data-reel="static/scene/skin.mp4" data-last="static/scene/skin-1.webp"><img src="static/scene/skin-0.webp" width="480" height="854" loading="lazy" alt=""></span><span class="cap"><b>پوست</b>سن که بالا می‌ره، این تور شل می‌شه و پوست خط می‌ندازه.<span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg>فیلم کامل<time>۰:۵۹</time></span></span></button>
-    <button type="button" class="pick" data-film="hair" style="--wall:#b9ddc7"><span class="reel" data-reel="static/scene/hair.mp4" data-last="static/scene/hair-1.webp"><img src="static/scene/hair-0.webp" width="480" height="854" loading="lazy" alt=""></span><span class="cap"><b>مو</b>رشته‌هاش که بی‌محافظ بمونن، مو از وسط می‌شکنه.<span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg>فیلم کامل<time>۱:۰۸</time></span></span></button>
+    <button type="button" class="pick" data-film="knee" style="--wall:#cfe2d6"><span class="reel" data-reel="static/scene/knee.mp4" data-last="static/scene/knee-1.webp"><img src="static/scene/knee-0.webp" width="480" height="854" loading="lazy" alt=""></span><span class="cap"><b>زانو</b>غضروفش نازکه، ولی توی پله بیشتر از سه برابر وزنت رو می‌گیره.<span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg>با صدا<time>۱:۲۵</time></span></span></button>
+    <button type="button" class="pick" data-film="skin" style="--wall:#c7dcca"><span class="reel" data-reel="static/scene/skin.mp4" data-last="static/scene/skin-1.webp"><img src="static/scene/skin-0.webp" width="480" height="854" loading="lazy" alt=""></span><span class="cap"><b>پوست</b>سن که بالا می‌ره، این تور شل می‌شه و پوست خط می‌ندازه.<span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg>با صدا<time>۰:۵۹</time></span></span></button>
+    <button type="button" class="pick" data-film="hair" style="--wall:#b9ddc7"><span class="reel" data-reel="static/scene/hair.mp4" data-last="static/scene/hair-1.webp"><img src="static/scene/hair-0.webp" width="480" height="854" loading="lazy" alt=""></span><span class="cap"><b>مو</b>رشته‌هاش که بی‌محافظ بمونن، مو از وسط می‌شکنه.<span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg>با صدا<time>۱:۰۸</time></span></span></button>
   </div>
+</section>
+<section class="both snap" id="duo" aria-labelledby="duo-h">
+  <button type="button" class="two" id="duo-film" data-film="kolazhen" data-ratio="9/16" aria-label="پخش فیلم"><span class="reel" data-reel="static/scene/duo.mp4" data-last="static/scene/duo-1.webp"><img src="static/scene/duo-0.webp" width="1080" height="1920" loading="lazy" alt="یک ساشه و جعبهٔ پودر کلاژن الن بیوتی کنار بطری قطره، روی میز"></span></button>
+  <h2 id="duo-h">پودر کلاژن و قطره،<br>کنار هم.</h2>
+  <div class="which"><button type="button" data-film="kolazhen" data-in="duo-film" aria-pressed="false"><svg aria-hidden="true"><use href="#i-play"/></svg>کلاژن چیه؟</button><button type="button" data-film="silica" data-in="duo-film" aria-pressed="false"><svg aria-hidden="true"><use href="#i-play"/></svg>سیلیس چیه؟</button></div>
+</section>
+<section class="tor snap" id="tor" aria-labelledby="tor-h">
+  <h2 class="wrap" id="tor-h">این تور، زیر پوستته.</h2>
+  <canvas id="net" role="img" aria-label="نقاشی ساده‌ای از تور کلاژن زیر پوست"></canvas>
+  <p class="tor-say wrap" id="tor-say" role="status">سن که بالا می‌ره، شل می‌شه. اول پودر رو بزن.</p>
+  <div class="tor-do" role="group" aria-label="چی اضافه کنیم؟"><button type="button" id="do-pudr" aria-pressed="false"><img src="static/img/do-pudr.jpg" width="280" height="280" loading="lazy" alt="">پودر کلاژن</button><button type="button" id="do-ghatre" aria-pressed="false"><img src="static/img/do-ghatre.jpg" width="280" height="280" loading="lazy" alt="">قطره</button></div>
+  <p class="tor-note">یه نقاشی ساده‌ست، نه اندازهٔ نتیجه. <button type="button" id="tor-again" hidden>از اول</button></p>
+</section>
+<div class="melt" id="to-photos" aria-hidden="true"></div>
+<section class="photos snap" id="photos" aria-labelledby="photos-h">
+  <h2 class="wrap" id="photos-h">قبل و بعد</h2>
+  <div class="chips wrap" role="group" aria-label="کدوم عکس‌ها؟"><button type="button" data-show="mo" aria-pressed="true">مو</button><button type="button" data-show="poost" aria-pressed="false">پوست</button><button type="button" data-show="nakhon" aria-pressed="false">ناخن و ابرو</button></div>
+  <div class="rows" data-set="mo">
+    <button type="button" class="ba se" data-zoom="static/img/qb/mo-1.jpg"><span class="ba-pic"><img src="static/img/qb/mo-1.jpg" width="1000" height="574" loading="lazy" alt="سه عکس از فرق سر یک نفر، از راست به چپ: سه هفته، شش هفته و هشت هفته"><b>۳ هفته</b><b>۶ هفته</b><b>۸ هفته</b></span><span class="ba-say">قطره، تونیک ضدریزش بلک‌بری و شامپوی ضدریزش ام‌ان‌دی</span></button>
+    <button type="button" class="ba up" data-zoom="static/img/qb/mo-3.jpg"><span class="ba-pic"><img src="static/img/qb/mo-3.jpg" width="1000" height="1192" loading="lazy" alt="موی جلوی سر یک آقا، بالا قبل و پایین بعد"><b>قبل</b><b>بعد</b></span><span class="ba-say">قطره، تونیک ضدریزش بلک‌بری و پک ضدریزش، یک سال</span></button>
+    <button type="button" class="ba" data-zoom="static/img/qb/mo-4.jpg"><span class="ba-pic"><img src="static/img/qb/mo-4.jpg" width="1000" height="664" loading="lazy" alt="پشت سر یک آقا، سمت راست قبل و سمت چپ بعد"><b>قبل</b><b>بعد</b></span><span class="ba-say">قطره، سرم مو و شامپوی موهای دارای ریزش، یک دوره</span></button>
+    <button type="button" class="ba" data-zoom="static/img/qb/mo-2.jpg"><span class="ba-pic"><img src="static/img/qb/mo-2.jpg" width="1000" height="648" loading="lazy" alt="بالای سر یک نفر از نزدیک، سمت راست قبل و سمت چپ بعد"><b>قبل</b><b>بعد</b></span><span class="ba-say">قطره، تونیک رویش مجدد بلک‌بری، شامپو و تونیک تقویت‌کنندهٔ ام‌ان‌دی</span></button>
+  </div>
+  <div class="rows" data-set="poost" hidden>
+    <button type="button" class="ba" data-zoom="static/img/qb/poost-1.jpg"><span class="ba-pic"><img src="static/img/qb/poost-1.jpg" width="1000" height="868" loading="lazy" alt="نیم‌رخ یک خانم، سمت راست قبل با جوش و سمت چپ بعد"><b>قبل</b><b>بعد</b></span><span class="ba-say">قطره، پودر کلاژن، روتین پوست چرب، نیاسینامید و پودر چای سبز، دو ماه</span></button>
+    <button type="button" class="ba" data-zoom="static/img/qb/poost-3.jpg"><span class="ba-pic"><img src="static/img/qb/poost-3.jpg" width="1000" height="556" loading="lazy" alt="پوست گونه از نزدیک، سمت راست قبل و سمت چپ بعد"><b>قبل</b><b>بعد</b></span><span class="ba-say">قطره، پودر کلاژن، سرم طلا، سرم ضدچروک جلبک، روتین پوست چرب و پاک‌سازی هفتگی</span></button>
+    <button type="button" class="ba" data-zoom="static/img/qb/poost-4.jpg"><span class="ba-pic"><img src="static/img/qb/poost-4.jpg" width="1000" height="556" loading="lazy" alt="گونهٔ یک خانم، سمت راست قبل و سمت چپ بعد"><b>قبل</b><b>بعد</b></span><span class="ba-say">قطره کنار پک ضدلک: فوم، لایه‌بردار، ضدلک و ضدآفتاب ام‌ان‌دی، یک دوره</span></button>
+    <button type="button" class="ba" data-zoom="static/img/qb/poost-2.jpg"><span class="ba-pic"><img src="static/img/qb/poost-2.jpg" width="1000" height="556" loading="lazy" alt="صورت یک خانم، سمت راست قبل و سمت چپ بعد"><b>قبل</b><b>بعد</b></span><span class="ba-say">قطره، پودر کلاژن، فوق آبرسان، ویتامین سی، دور چشم، پک پوست نرمال و ضدآفتاب، ۲۰ روز</span></button>
+  </div>
+  <div class="rows" data-set="nakhon" hidden>
+    <button type="button" class="ba up" data-zoom="static/img/qb/nakhon-1.jpg"><span class="ba-pic"><img src="static/img/qb/nakhon-1.jpg" width="1000" height="914" loading="lazy" alt="ناخن‌های یک دست، بالا قبل و پایین بعد"><b>قبل</b><b>بعد</b></span><span class="ba-say">قطره</span></button>
+    <button type="button" class="ba up" data-zoom="static/img/qb/abroo-1.jpg"><span class="ba-pic"><img src="static/img/qb/abroo-1.jpg" width="1000" height="696" loading="lazy" alt="ابروهای یک خانم، بالا قبل و پایین بعد"><b>قبل</b><b>بعد</b></span><span class="ba-say">قطره و تونیک رویش مجدد بلک‌بری، بعد از پاک کردن تاتو</span></button>
+  </div>
+  <p class="wrap note">زیر هر عکس، همهٔ محصول‌هایی که همون آدم استفاده کرده اومده. نور عکس‌ها یکی نیست و نتیجهٔ هر کسی فرق می‌کنه.</p>
 </section>
 <div class="melt faint" id="to-doctor" aria-hidden="true"></div>
 <section class="doc snap" id="doctor" aria-labelledby="doctor-h">
-  <button type="button" class="shot" data-film="doctor"><span class="reel" data-reel="static/scene/doctor.mp4" data-last="static/scene/doctor-1.webp"><img src="static/scene/doctor-0.webp" width="810" height="1080" loading="lazy" alt="فیزیوتراپیست با روپوش سفید پشت میز کارش نشسته. سه جعبهٔ قطره روی میز است."></span><span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg>شنیدن حرفش<time>۰:۳۲</time></span></button>
+  <button type="button" class="shot" data-film="doctor" data-ratio="3/4"><span class="reel" data-reel="static/scene/doctor.mp4" data-last="static/scene/doctor-1.webp"><img src="static/scene/doctor-0.webp" width="810" height="1080" loading="lazy" alt="فیزیوتراپیست با روپوش سفید پشت میز کارش نشسته. سه جعبهٔ قطره روی میز است."></span><span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg>شنیدن حرفش<time>۰:۳۲</time></span></button>
   <div class="words"><h2 class="tiny" id="doctor-h">نظر فیزیوتراپیست</h2>
     <blockquote>«نتایج خوب و قابل قبولی بوده.»</blockquote>
     <p><b>احمد مؤذن‌زاده</b> از بیمارهای خودش می‌گه. بیشترشون ساییدگی مفصل داشتن.</p></div>
@@ -101,7 +136,7 @@
       <button type="button" class="link" id="back" hidden>برگشت به جایی که بودم</button>
     </div>
     <form id="lead" action="/lead" method="post" novalidate>
-      <style>#offline{background:#e2efe9;font-weight:700}#lead :disabled{opacity:.45;cursor:not-allowed}</style>
+      <style>#offline{background:#e6eef1;font-weight:700}#lead :disabled{opacity:.45;cursor:not-allowed}</style>
       <p class="offline" id="offline">ثبت درخواست روی این لینک هنوز روشن نشده و شماره‌ای ذخیره نمی‌شه.</p>
       <input type="hidden" name="owner" value="admin">
       <div class="field"><label for="lead-name">اسمت</label><input disabled id="lead-name" name="name" required minlength="2" maxlength="55" autocomplete="given-name" enterkeyhint="next" aria-describedby="lead-name-error"><span id="lead-name-error" class="err" role="status"></span></div>
@@ -135,11 +170,22 @@
       </dl>
       <p class="acts"><button type="button" class="sound" data-sound="science"><svg aria-hidden="true"><use href="#i-ear"/></svg>توضیح صوتی</button><a class="sound" href="#sources">منبع‌ها</a></p>
     </div></details>
-  <details id="how"><summary>روش مصرف</summary>
+  <details id="pudr"><summary>پودر کلاژن</summary>
+    <div class="body">
+      <dl class="mix">
+        <div><dt>چی هست</dt><dd>پودر خوراکی طعم‌دار، کلاژن هیدرولیزشدهٔ ماهی</dd></div>
+        <div><dt>چقدر</dt><dd>روزی یک ساشهٔ دو گرمی، توی آب یا یه نوشیدنی طبیعی</dd></div>
+        <div><dt>بسته</dt><dd>۳۰ ساشه، با شیرین‌کنندهٔ سوکرالوز، بدون نمک و گلوتن</dd></div>
+        <div><dt>پروانه</dt><dd><bdi>۲۷۴۷/ظ/۵۰</bdi></dd></div>
+      </dl>
+      <p>به ماهی حساسیت داری؟ سراغش نرو. باردار یا شیرده هستی؟ اول با پزشکت مشورت کن. پودر برای درمان بیماری نیست.</p>
+    </div></details>
+  <details id="how"><summary>روش مصرف قطره</summary>
     <div class="body">
       <ol class="do"><li>یه لیوان آب یا نوشیدنی خنک بردار.</li><li>پنج قطره بچکون و هم بزن.</li><li>بخورش. نوبت دوم هم بمونه برای بعد.</li></ol>
       <p>نوشیدنی گازدار یا الکلی مناسب نیست.</p>
-      <p class="acts"><button type="button" class="sound" data-film="demo"><svg aria-hidden="true"><use href="#i-play"/></svg>فیلم آموزش<time>۰:۱۳</time></button><a class="sound" href="#safe">منع مصرف</a></p>
+      <div class="rows"><button type="button" class="pick tile" data-film="demo" data-ratio="3/4" data-words="no"><span class="reel" data-reel="static/scene/demo.mp4" data-last="static/scene/demo-1.webp"><img src="static/scene/demo-0.webp" width="480" height="560" loading="lazy" alt=""></span><span class="cap"><b>فیلم آموزش</b>پنج قطره، توی یه لیوان آب خنک.<span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg>با صدا<time>۰:۱۳</time></span></span></button></div>
+      <p class="acts"><a class="sound" href="#safe">منع مصرف</a></p>
     </div></details>
   <details id="proof"><summary>بررسی اصالت</summary>
     <div class="body duo"><button type="button" class="pack" data-zoom="static/img/pack.jpg" aria-label="بزرگ‌نمایی عکس جعبه و بطری"><img src="static/img/pack.jpg" width="1400" height="1400" loading="lazy" alt=""></button>
@@ -177,25 +223,25 @@
     </div>
   </div></details>
   <details id="reels"><summary>فیلم‌های دیگر</summary>
-    <ul class="list">
-      <li><button type="button" data-film="silica">سیلیس چیه و کجاها پیدا می‌شه؟<time>۰:۵۵</time><svg aria-hidden="true"><use href="#i-play"/></svg></button></li>
-      <li><button type="button" data-film="bran">سبوس چیه؟<time>۰:۴۹</time><svg aria-hidden="true"><use href="#i-play"/></svg></button></li>
-      <li><button type="button" data-film="what">توی قطره چیه؟<time>۰:۳۴</time><svg aria-hidden="true"><use href="#i-play"/></svg></button></li>
-      <li><button type="button" data-film="after">تجربهٔ شخصی: روزهای بعد از عمل، پودر و قطره با هم<time>۰:۲۶</time><svg aria-hidden="true"><use href="#i-play"/></svg></button></li>
-      <li><button type="button" data-film="intro">سارا، راهنمای مجازی این صفحه<time>۰:۱۰</time><svg aria-hidden="true"><use href="#i-play"/></svg></button></li>
-    </ul></details>
+<div class="body"><div class="rows">
+      <button type="button" class="pick tile" data-film="what" data-ratio="9/16"><span class="reel" data-reel="static/scene/what.mp4" data-last="static/scene/what-1.webp"><img src="static/scene/what-0.webp" width="480" height="854" loading="lazy" alt=""></span><span class="cap"><b>توی قطره چیه؟</b>سیلیکون، روی و بور.<span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg>با صدا<time>۰:۳۴</time></span></span></button>
+      <button type="button" class="pick tile" data-film="bran" data-ratio="9/16"><span class="reel" data-reel="static/scene/bran.mp4" data-last="static/scene/bran-1.webp"><img src="static/scene/bran-0.webp" width="480" height="854" loading="lazy" alt=""></span><span class="cap"><b>سبوس چیه؟</b>کجای گندمه و چی توشه.<span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg>با صدا<time>۰:۴۹</time></span></span></button>
+      <button type="button" class="pick tile" data-film="after" data-ratio="3/4"><span class="reel" data-reel="static/scene/after.mp4" data-last="static/scene/after-1.webp"><img src="static/scene/after-0.webp" width="480" height="560" loading="lazy" alt=""></span><span class="cap"><b>بعد از عمل</b>تجربهٔ شخصی، پودر و قطره با هم.<span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg>با صدا<time>۰:۲۶</time></span></span></button>
+      <button type="button" class="pick tile" data-film="intro" data-ratio="1/1"><span class="reel" data-reel="static/scene/intro.mp4" data-last="static/scene/intro-1.webp"><img src="static/scene/intro-0.webp" width="480" height="560" loading="lazy" alt=""></span><span class="cap"><b>سارا</b>راهنمای مجازی این صفحه.<span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg>با صدا<time>۰:۱۰</time></span></span></button>
+    </div></div></details>
   <details id="sources"><summary>منبع‌ها و مجوزها</summary>
   <div class="src"><div data-src="knee"><h4>غضروف زانو</h4><p>ساختار و ضخامت غضروف: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3445147/" target="_blank" rel="noopener">سوفیا فاکس و همکاران، ۲۰۰۹</a>. نیروی روی زانو موقع راه رفتن و پله: <a href="https://pubmed.ncbi.nlm.nih.gov/20537336/" target="_blank" rel="noopener">کوتسنر و همکاران، ۲۰۱۰</a>. جذب سیلیسیم و جایش در استخوان و تاندون: <a href="https://pubmed.ncbi.nlm.nih.gov/17435951/" target="_blank" rel="noopener">مارتین، ۲۰۰۷</a>. روی و استخوان: <a href="https://eur-lex.europa.eu/eli/reg/2012/432/oj" target="_blank" rel="noopener">مقررات ۴۳۲ اتحادیهٔ اروپا، ۲۰۱۲</a>. بور در غذاها: <a href="https://ods.od.nih.gov/factsheets/Boron-HealthProfessional/" target="_blank" rel="noopener">مؤسسهٔ ملی سلامت آمریکا</a>.</p>
   <p id="knee-study">پژوهش زانو: <a href="https://pubmed.ncbi.nlm.nih.gov/28056936/" target="_blank" rel="noopener">یک مطالعهٔ دوازده‌هفته‌ای</a> شکل دیگه‌ای از ارتوسیلیسیک اسید رو با دارونما مقایسه کرد. توی کل گروه و توی خانم‌ها فرقی دیده نشد. توی آقایون نتیجه بهتر بود. اگه زانودرد داری، نظر پزشکت رو هم بپرس.</p></div>
   <div data-src="hair"><h4>تار مو</h4><p>پژوهش ۴۸ خانم با موی نازک، نُه ماه: <a href="https://pubmed.ncbi.nlm.nih.gov/17960402/" target="_blank" rel="noopener">ویکت و همکاران، ۲۰۰۷</a>. شکل دیگه‌ای از ارتوسیلیسیک اسید (همراه کولین) بررسی شده.</p></div>
   <div data-src="skin"><h4>کلاژن پوست</h4><p>پژوهش ۵۰ خانم با پوست آفتاب‌خورده، بیست هفته: <a href="https://pubmed.ncbi.nlm.nih.gov/16205932/" target="_blank" rel="noopener">بارل و همکاران، ۲۰۰۵</a>. شکل دیگه‌ای از ارتوسیلیسیک اسید (همراه کولین) بررسی شده. کم شدن کلاژن پوست با سن: <a href="https://pubmed.ncbi.nlm.nih.gov/1220811/" target="_blank" rel="noopener">شوستر و همکاران، ۱۹۷۵</a>. روی، پوست، مو و ناخن: <a href="https://eur-lex.europa.eu/eli/reg/2012/432/oj" target="_blank" rel="noopener">مقررات ۴۳۲ اتحادیهٔ اروپا، ۲۰۱۲</a>.</p></div>
+  <div data-src="kolazhen"><h4>کلاژن و پودر</h4><p>ترکیب پودر، مقدار مصرف، اندازهٔ ریز و جذبش، و «فراوان‌ترین پروتئین بدن»: <a href="https://nafislife.com/products/22035" target="_blank" rel="noopener">صفحهٔ محصول در نفیس‌لایف</a>. کم شدن کلاژن پوست با سن: <a href="https://pubmed.ncbi.nlm.nih.gov/1220811/" target="_blank" rel="noopener">شوستر و همکاران، ۱۹۷۵</a>.</p></div>
   <div data-src="silica"><h4>سیلیس</h4><p>سیلیسیم در غذاها: <a href="https://pubmed.ncbi.nlm.nih.gov/16277785/" target="_blank" rel="noopener">فهرست مواد غذایی</a>. دریافت و جذب سیلیسیم: <a href="https://pubmed.ncbi.nlm.nih.gov/11976163/" target="_blank" rel="noopener">پژوهش جذب</a> و <a href="https://pubmed.ncbi.nlm.nih.gov/17435951/" target="_blank" rel="noopener">مارتین، ۲۰۰۷</a>. فراوانی عنصرها در پوستهٔ زمین: دستنامهٔ شیمی و فیزیک سی‌آرسی.</p></div>
   <div data-src="bran"><h4>سبوس</h4><p>سیلیسیم در غلات و سبوس: <a href="https://pubmed.ncbi.nlm.nih.gov/16277785/" target="_blank" rel="noopener">فهرست مواد غذایی</a>. فیبر و سیری: <a href="https://pubmed.ncbi.nlm.nih.gov/23885994/" target="_blank" rel="noopener">مرور پژوهش‌ها</a>.</p></div>
   <div data-src="what"><h4>توی قطره</h4><p>جذب سیلیسیم: <a href="https://pubmed.ncbi.nlm.nih.gov/17435951/" target="_blank" rel="noopener">مارتین، ۲۰۰۷</a>. روی: <a href="https://eur-lex.europa.eu/eli/reg/2012/432/oj" target="_blank" rel="noopener">مقررات ۴۳۲ اتحادیهٔ اروپا، ۲۰۱۲</a>. بور: <a href="https://ods.od.nih.gov/factsheets/Boron-HealthProfessional/" target="_blank" rel="noopener">مؤسسهٔ ملی سلامت آمریکا</a>. «استخوان محکم و مفصل سالم» نوشتهٔ روی جعبه‌ست.</p></div>
   <h4>مدل سه‌بعدی و عکس‌ها</h4>
   <p>مدل زانو از <a href="https://medmigrant.com/sources-and-licenses/" target="_blank" rel="noopener">MedMigrant</a> با استفاده از Z-Anatomy و BodyParts3D از The Database Center for Life Science اقتباس شده. مدل اقتباس‌شده و نماهای آن با مجوز <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> در دسترسن. <a href="static/atlas/credits.txt">جزئیات و اعتبارها</a> · <a href="static/atlas/knee.glb" download>دریافت مدل</a></p>
   <p>نمای اتمی از داده‌های پرتو ایکسِ یک پپتید شبیه کلاژن ساخته شده. <a href="https://www.rcsb.org/structure/1CAG" target="_blank" rel="noopener">ساختار 1CAG</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/18442658/" target="_blank" rel="noopener">لایهٔ درم</a> · <a href="https://orthoinfo.aaos.org/en/diseases--conditions/common-knee-injuries/" target="_blank" rel="noopener">ساختار زانو</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5546929/" target="_blank" rel="noopener">کلاژن غضروف</a></p>
-  <p>عکس‌های صحنه، بعضی صحنه‌های فیلم‌ها و صدای راوی با هوش مصنوعی ساخته شدن. بقیهٔ صحنه‌های سه‌بعدی کار خودمونه. سارا راهنمای مجازیه. سه خانم و فیزیوتراپیست واقعی‌ان.</p></div></details>
+  <p>عکس‌های صحنه، بعضی صحنه‌های فیلم‌ها و صدای راوی با هوش مصنوعی ساخته شدن. بقیهٔ صحنه‌های سه‌بعدی کار خودمونه. سارا راهنمای مجازیه. سه خانم و فیزیوتراپیست واقعی‌ان. عکس‌های قبل و بعد از مشتری‌هاست و با اجازهٔ خودشون اومده.</p></div></details>
 </section>
 </main>
 
@@ -203,18 +249,11 @@
 
 <div class="dock" id="dock" hidden><a class="cta" href="#contact">قیمت و درخواست تماس</a></div>
 
-<dialog id="player" aria-labelledby="film-name">
-  <div class="p-top"><button type="button" class="p-back" id="p-close"><svg aria-hidden="true"><use href="#i-close"/></svg>برگشت</button><strong id="film-name"></strong><button type="button" class="p-cc" id="p-cc" aria-pressed="true">زیرنویس</button></div>
-  <div class="p-film"><video id="film" controls playsinline controlslist="nodownload"></video></div>
-  <div class="p-line"><p id="p-text"></p><div class="p-end" id="p-end" hidden><button type="button" id="p-again">دوباره ببین</button><button type="button" id="p-return">برگشت به جای قبلی</button></div></div>
-  <div class="p-acts"><button type="button" data-sheet="mix">ترکیبات</button><button type="button" data-sheet="safe">منع مصرف</button><button type="button" data-sheet="src" id="p-src">منبع‌ها</button><a class="cta" href="#contact" id="p-cta">قیمت و درخواست تماس</a></div>
-  <div class="sheet" id="sheet" hidden role="region" aria-live="polite"><div id="sheet-in"></div><button type="button" class="sound" id="sheet-close">برگشت به فیلم</button></div>
-</dialog>
-
 <dialog id="photo" aria-label="نمایش عکس"><button type="button" class="p-back" id="photo-close"><svg aria-hidden="true"><use href="#i-close"/></svg>برگشت</button><div class="pan" tabindex="0"><img alt="جعبه و بطری قطرهٔ الن بیوتی از نزدیک"></div><p>بزن روی عکس، بزرگ می‌شه</p></dialog>
 
 <aside class="voice" id="bar" hidden aria-label="پخش صدا"><strong id="voice-name"></strong><audio controls></audio><button type="button" id="voice-close" aria-label="بستن صدا"><svg aria-hidden="true"><use href="#i-close"/></svg></button></aside>
 
+<script src="static/film.js" data-media="static/fa/" defer></script>
 <script src="static/page.js" defer></script>
 </body>
 </html>
